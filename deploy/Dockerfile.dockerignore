@@ -1,0 +1,18 @@
+# Excluye del contexto de build (relativo a ../GrupalBackedSW) lo que no va en la imagen.
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.git/
+.gitignore
+.env
+.env.*
+tests/
+htmlcov/
+.coverage
+media/
+*.mdj
+*.skill

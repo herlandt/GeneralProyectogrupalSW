@@ -1,0 +1,62 @@
+# Despliegue de TesisGuard (backend) en UNA sola EC2: API + PostgreSQL + Caddy (HTTPS).
+# Todo se levanta/para junto. `restart: unless-stopped` => al ENCENDER la instancia,
+# los contenedores vuelven solos (no hay que reconectarse a hacer nada).
+#
+# Uso:  cd deploy && docker compose up -d --build
+name: tesisguard
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    env_file: .env # usa POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB
+    volumes:
+      # Postgres 18 guarda los datos en un subdir versionado; el volumen va en el padre
+      # /var/lib/postgresql (NO en /var/lib/postgresql/data, que ya no es válido en 18+).
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ../GrupalBackedSW # el código del backend (hermano de deploy/)
+      dockerfile: ../deploy/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media:/app/media # documentos subidos (storage local) -> persisten
+    # Para una PRUEBA rápida por HTTP (sin dominio aún), descomenta y abre el 8000 en el
+    # Security Group. Para producción con Vercel, deja que Caddy sirva 443 (HTTPS/WSS).
+    # ports:
+    #   - '8000:8000'
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:8000/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    env_file: .env # usa DOMINIO para el certificado automático
+    depends_on:
+      - api
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificados Let's Encrypt (persisten entre reinicios)
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  media:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+credenciales.txt
+.coverage
+htmlcov/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.idea/
+.vscode/
+
+# --- Excluidos a pedido (no versionar) ---
+*.md
+.claude/
+
+# Tesis de prueba y archivos subidos: pesados, no van al repo ni a la imagen
+tesis/
+media/

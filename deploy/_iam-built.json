@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BiometriaVideo",
+      "Effect": "Allow",
+      "Action": ["rekognition:DetectFaces"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "VozEnVivo",
+      "Effect": "Allow",
+      "Action": ["transcribe:StartStreamTranscription"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AnalisisDeTexto",
+      "Effect": "Allow",
+      "Action": [
+        "comprehend:DetectKeyPhrases",
+        "comprehend:DetectDominantLanguage"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "EmbeddingsBedrockTitan",
+      "Effect": "Allow",
+      "Action": ["bedrock:InvokeModel"],
+      "Resource": "arn:aws:bedrock:*::foundation-model/amazon.titan-embed-text-v2:0"
+    },
+    {
+      "Sid": "OcrTextract",
+      "Effect": "Allow",
+      "Action": [
+        "textract:StartDocumentTextDetection",
+        "textract:GetDocumentTextDetection"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "S3ParaTextract",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::tesisguard-textract-217517350542/*"
+    }
+  ]
+}
+

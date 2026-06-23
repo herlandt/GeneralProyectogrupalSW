@@ -1,0 +1,8 @@
+# Caddy = proxy inverso con HTTPS AUTOMÁTICO (Let's Encrypt) y soporte WebSocket nativo.
+# El dominio se toma de la variable DOMINIO del .env (p.ej. tesisguard.duckdns.org).
+# Caddy obtiene y renueva el certificado solo; las WebSockets (Transcribe/Rekognition en
+# vivo) pasan transparentes sin configuración extra.
+{$DOMINIO} {
+	encode zstd gzip
+	reverse_proxy api:8000
+}

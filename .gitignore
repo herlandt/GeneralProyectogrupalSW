@@ -1,0 +1,40 @@
+# === Secretos / config local (NUNCA subir) ===
+**/.env
+**/.claude/
+**/credenciales.txt
+*.pem
+*.key
+*.ppk
+*.pfx
+
+# === Python / backend ===
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/htmlcov/
+.coverage
+
+# === Node / Angular (front) ===
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# === Flutter / móvil ===
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/Pods/
+**/.symlinks/
+
+# === IDE / SO ===
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

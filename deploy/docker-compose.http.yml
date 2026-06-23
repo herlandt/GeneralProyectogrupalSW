@@ -1,0 +1,7 @@
+# Override para PROBAR en HTTP por la IP pública, sin dominio todavía (puerto 8000).
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.http.yml up -d --build db api
+# (No levanta Caddy; eso es para cuando tengas dominio + HTTPS para Vercel.)
+services:
+  api:
+    ports:
+      - '8000:8000'
